@@ -2,7 +2,7 @@
   "plants": [
     {
       "id": "plt-001",
-      "name": "Menthe Verte",
+      "name": "Menthe Verte mmmmmmmmmm",
       "scientificName": "Mentha spicata",
       "category": "Aromatique",
       "exposition": "Mi-ombre",
@@ -1319,6 +1319,18 @@
       "quantity": 5,
       "price": 109.5,
       "image": "https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=600&q=80"
+    },
+    {
+      "name": "New plant ",
+      "scientificName": "Mentha spicata",
+      "category": "Aromatique",
+      "exposition": "Mi-ombre",
+      "watering": "Fréquent",
+      "quantity": 46,
+      "price": 15,
+      "image": "https://images.unsplash.com/photo-1515586000433-45406d8e6662?auto=format&fit=crop&w=600&q=80",
+      "id": "4Hjen062eBg"
     }
-  ]
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
 }

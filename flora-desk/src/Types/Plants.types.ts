@@ -1,10 +1,16 @@
 export type PlantCategory = "Aromatique"| "Plante d'intérieur"|"Arbre fruitier"|"Succulente";
 export type WateringStatus = "Fréquent" | "Faible" | "Modéré";
 
+export type AddEditPlantDto = Omit<Plant, 'id'>;
+export type PlantsSaerchParams = {
+    name:string | null;
+    category:PlantCategory | null;
+    watering:WateringStatus | null;
+}
+
 export interface Plant{
     
-    id: string,
-    name: string,
+    id: string, name: string,
     scientificName: string,
     category: PlantCategory,
     exposition: string,
@@ -12,4 +18,5 @@ export interface Plant{
     quantity: number,
     price: number,
     image:string
+   
 }
