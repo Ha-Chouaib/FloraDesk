@@ -52,5 +52,19 @@ export const PlantsAPIs = {
         const {data} = await api.get(basePath,{params:params});
 
         return data;
+    },
+    async ExistsById(id:string):Promise<boolean>
+    {
+        try{
+            await this.getById(id);
+            return true;
+        }catch(error)
+        {
+            if (axios.isAxiosError(error) && error.response?.status === 404)
+                return false;
+
+            throw error;
+                
+        }
     }
 }
