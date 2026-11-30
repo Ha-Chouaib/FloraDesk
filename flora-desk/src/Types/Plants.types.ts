@@ -1,0 +1,15 @@
+export type PlantCategory = "Aromatique"| "Plante d'intérieur"|"Arbre fruitier"|"Succulente";
+export type WateringStatus = "Fréquent" | "Faible" | "Modéré";
+
+export interface Plant{
+    
+    id: string,
+    name: string,
+    scientificName: string,
+    category: PlantCategory,
+    exposition: string,
+    watering: WateringStatus,
+    quantity: number,
+    price: number,
+    image:string
+}
