@@ -1,6 +1,6 @@
 import axios from "axios";
 import type{ Plant } from "../../Types/Plants.types";
-import type  { AddEditPlantDto } from "../../Types/Plants.types";
+import type  { AddEditPlantDto, PlantKPI } from "../../Types/Plants.types";
 
 const api = axios.create({
     baseURL:"http://localhost:3001",
@@ -60,5 +60,11 @@ export const PlantsAPIs = {
             throw error;
                 
         }
+    },
+    async getPlantsKpis():Promise<PlantKPI>
+    {
+        const {data} = await api.get<PlantKPI>("http://localhost:3002/api/dashboard/kpis");
+
+        return data;
     }
 }
