@@ -1,10 +1,10 @@
 import axios from "axios";
-
+import type { Weather } from "../../Types/weather.types";
 const baseUrl = "https://api.open-meteo.com/v1/forecast";
 
 
 export const WeatherApi = {
-    async getData(latitude:number,longitude:number)
+    async getData(latitude:number,longitude:number) : Promise<Weather>
     {
         
         const params = {
@@ -24,7 +24,7 @@ export const WeatherApi = {
             wind_speed_unit: "kmh"
         }
         }
-       const {data} = await axios.get(baseUrl,params);
+       const {data} = await axios.get<Weather>(baseUrl,params);
        return data;
     }
 }
