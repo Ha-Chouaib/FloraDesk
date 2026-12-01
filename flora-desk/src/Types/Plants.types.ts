@@ -8,7 +8,10 @@ export type PlantsSaerchParams = {
     watering:WateringStatus | null;
 }
 export interface PlantKPI{
-    
+    totalplantReferences :number,
+    totalUnitsOnStock: number,
+    inventoryValue:number ,
+    criticalStock: number,
 }
 export interface Plant{
     
