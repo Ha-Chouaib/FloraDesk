@@ -1,0 +1,2 @@
+import { cities } from "./ma";
+
