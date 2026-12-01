@@ -7,7 +7,9 @@ export type PlantsSaerchParams = {
     category:PlantCategory | null;
     watering:WateringStatus | null;
 }
-
+export interface PlantKPI{
+    
+}
 export interface Plant{
     
     id: string, name: string,
