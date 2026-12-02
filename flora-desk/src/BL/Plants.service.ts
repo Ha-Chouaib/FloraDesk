@@ -7,13 +7,15 @@ export const PlantService = {
     {
         return PlantsAPIs.getById(id);
     },
-    async EditPlant(id:string,plant:AddEditPlantDto):Promise<void>
+    async EditPlant(id:string,plant:AddEditPlantDto):Promise<Plant>
     {
         this.validatePlant(plant);
 
         if(await PlantsAPIs.ExistsById(id)) throw new Error(`No Plant exists with id <<${id}>>`);
         
        if( ! PlantsAPIs.update(id,plant) ) throw new Error(`The Update operation failed for unknown reason!`);
+       const  PLANT:Plant ={...plant, id:id} 
+       return PLANT;
 
     },
     async AddPlant(plant:AddEditPlantDto):Promise<Plant>

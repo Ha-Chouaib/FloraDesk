@@ -1,7 +1,7 @@
 
 export default function PlantsPage() {
   return (
-    <div className="bg-red "
+    <div className="grow bg-white "
     >PlantsPage</div>
   )
 }

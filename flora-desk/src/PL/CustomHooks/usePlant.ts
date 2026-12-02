@@ -1,0 +1,101 @@
+import { useCallback, useEffect, useState } from "react";
+import { PlantService } from "../../BL/Plants.service";
+import type { Plant, AddEditPlantDto,PlantCategory,WateringStatus,PlantsSaerchParams } from "../../Types/Plants.types";
+
+
+export function usePlant()
+{
+    const [Plants,setPlants] = useState<Plant[]>([]);
+    const [IsLoading, setIsLoading]= useState<boolean>(true);
+    const [error , setError] = useState<string | null>(null);
+
+    const  addNew = useCallback(
+        async (plant:Plant) : Promise<Plant | null>=>{
+
+            setError(null);
+            try
+            {
+                const newPlant = await PlantService.AddPlant(plant);
+                setPlants(plants => [...plants, newPlant]);
+
+                return newPlant;
+
+            }catch(err:unknown)
+            {
+                const msg = err instanceof Error ? err.message : "Failed to add new plant";
+                setError(msg);
+                return null;
+            }
+        }
+    ,[]) ;
+
+    const updatePlant = useCallback(
+        async (id:string , plant:AddEditPlantDto):Promise<void> =>{
+
+            setError(null);
+            try
+            {
+               let updatedPlant = await PlantService.EditPlant(id,plant);
+                
+                setPlants((plants) => plants.map( (plt) => plt.id === id ? updatedPlant : plt) )
+            }catch(err:unknown)
+            {
+                const msg = err instanceof Error ? err.message : "Failed to complate edit operation";
+                setError(msg);
+            }
+        }
+    ,[]) ;
+    const findById = useCallback(
+        async (id:string): Promise<Plant | null> =>{
+            setError(null);
+            try
+            {
+                let plant:Plant = await PlantService.getById(id);
+                return plant;
+
+            }catch(err:unknown)
+            {
+                const msg = err instanceof Error ? err.message : "couldn't found the target plant record";
+                setError(msg);
+                return null;
+            }
+
+        }
+        ,[]) ;
+    const deletePlant = useCallback(
+        async (id:string)=>{
+            try
+            {
+                setError(null);
+                await PlantService.delete(id);
+
+            }catch(err:unknown)
+            {
+                const msg = err instanceof Error ? err.message : "Delete operation failed";
+                setError(msg);   
+            }
+        } ,[]);
+    const filterData = useCallback(
+        async (searchTerm:string | null, category:PlantCategory|null, status:WateringStatus|null) : Promise<Plant[] | null>=> {
+            try
+            {
+                setError(null);
+                const searchParams:PlantsSaerchParams = {name:searchTerm,category:category,watering:status}
+                const DATA = await PlantService.FilterData(searchParams);
+                return DATA;
+
+            }catch(err)
+            {
+                 const msg = err instanceof Error ? err.message : "Couldn't load data!";
+                setError(msg);  
+                return null;
+            }
+        }
+        ,[]); 
+
+    const sortPlants = useCallback(()=>{
+        
+    },[])
+    
+
+}
