@@ -1,6 +1,7 @@
 import axios from "axios";
 import type { Weather } from "../../Types/weather.types";
-const baseUrl = "https://api.open-meteo.com/v1/forecast";
+
+const BASE_URL = "https://api.open-meteo.com/v1/forecast";
 
 
 export const WeatherApi = {
@@ -24,7 +25,7 @@ export const WeatherApi = {
             wind_speed_unit: "kmh"
         }
         }
-       const {data} = await axios.get<Weather>(baseUrl,params);
+       const {data} = await axios.get<Weather>(BASE_URL,params);
        return data;
     }
 }
