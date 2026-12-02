@@ -1,6 +1,6 @@
 import Dashboard from "./PL/Pages/Dashboard"
 import PlantsPage from "./PL/Pages/PlantsPage"
-import Sidebar from "./PL/Components/Sidebar"
+import Nabar from "./PL/Components/Navbar"
 
 import {BrowserRouter,Routes,Route} from 'react-router'
 import './index.css'
@@ -16,7 +16,7 @@ function App() {
   return (
     <div className="bg-black w-screen h-screen flex flex-col">
       <BrowserRouter>
-      <Sidebar/>
+      <Nabar/>
         <Routes>
           <Route path="/" element={<Dashboard/>}/>
           <Route path="/Plants" element={<PlantsPage/>}/>
