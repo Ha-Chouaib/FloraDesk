@@ -1,12 +1,12 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback,  useState } from "react";
 import { PlantService } from "../../BL/Plants.service";
-import type { Plant, AddEditPlantDto,PlantCategory,WateringStatus,PlantsSaerchParams } from "../../Types/Plants.types";
+import type { Plant, AddEditPlantDto,PlantCategory,WateringStatus,PlantsSaerchParams,PlantSortOptions } from "../../Types/Plants.types";
 
 
 export function usePlant()
 {
     const [Plants,setPlants] = useState<Plant[]>([]);
-    const [IsLoading, setIsLoading]= useState<boolean>(true);
+    const [IsLoading, setIsLoading]= useState<boolean>(false);
     const [error , setError] = useState<string | null>(null);
 
     const  addNew = useCallback(
@@ -77,8 +77,10 @@ export function usePlant()
         } ,[]);
     const filterData = useCallback(
         async (searchTerm:string | null, category:PlantCategory|null, status:WateringStatus|null) : Promise<Plant[] | null>=> {
+          
             try
-            {
+            {   
+                setIsLoading(true);
                 setError(null);
                 const searchParams:PlantsSaerchParams = {name:searchTerm,category:category,watering:status}
                 const DATA = await PlantService.FilterData(searchParams);
@@ -89,13 +91,47 @@ export function usePlant()
                  const msg = err instanceof Error ? err.message : "Couldn't load data!";
                 setError(msg);  
                 return null;
+            }finally{
+                setIsLoading(false)
             }
         }
         ,[]); 
 
-    const sortPlants = useCallback(()=>{
-        
-    },[])
+    const sortPlants = useCallback((sortBy:PlantSortOptions)=>{
+
+            switch(sortBy)
+            {
+                case "nameAsc":setPlants(prev => prev.sort());
+                break;
+                case "nameDesc":setPlants(prev => prev.sort());
+                break;
+                case "priceAsc":setPlants(prev => prev.sort());
+                break;
+                case "priceDesc":setPlants(prev => prev.sort());
+                break;
+                case "quantityDesc":setPlants(prev => prev.sort());
+                break;
+                case "qunatityAsc":setPlants(prev => prev.sort());
+                break;
+            }
+    },[]);
+
+
+    return {
+        Plants,
+        IsLoading,
+        error,
+
+        addNew,
+        updatePlant,
+        findById,
+        deletePlant,
+        filterData,
+        sortPlants
+    }
+      
+
+    
     
 
 }

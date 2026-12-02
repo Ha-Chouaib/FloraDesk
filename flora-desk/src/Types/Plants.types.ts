@@ -1,5 +1,6 @@
 export type PlantCategory = "Aromatique"| "Plante d'intérieur"|"Arbre fruitier"|"Succulente";
 export type WateringStatus = "Fréquent" | "Faible" | "Modéré";
+export type PlantSortOptions = "nameAsc" | "nameDesc" | "priceAsc" | "priceDesc" | "qunatityAsc" | "quantityDesc";
 
 export type AddEditPlantDto = Omit<Plant, 'id'>;
 export type PlantsSaerchParams = {
