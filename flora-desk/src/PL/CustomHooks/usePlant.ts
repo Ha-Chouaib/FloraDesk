@@ -1,6 +1,6 @@
 import { useCallback,  useState } from "react";
 import { PlantService } from "../../BL/Plants.service";
-import type { Plant, AddEditPlantDto,PlantCategory,WateringStatus,PlantsSaerchParams,PlantSortOptions } from "../../Types/Plants.types";
+import type { Plant, AddEditPlantDto,PlantCategory,WateringStatus,PlantsSaerchParams,PlantSortOptions, PlantKPI } from "../../Types/Plants.types";
 
 
 export function usePlant()
@@ -120,7 +120,30 @@ export function usePlant()
     },[]);
     const filterByCriticalStock = useCallback(()=>{
         setPlants(prev => prev.filter(p => p.quantity <= 5));
-    },[])
+    },[]);
+    const getDashoardKPIs = useCallback(async():Promise<PlantKPI | null>=>{
+        try
+        {
+            setIsLoading(true);
+            setError(null);
+              const stats:PlantKPI = await PlantService.getKPIs();  
+
+         const { criticalStock, inventoryValue, totalUnitsOnStock, totalplantReferences } = stats;
+         const kpis = {
+            criticalStock, inventoryValue, totalUnitsOnStock, totalplantReferences
+         }
+        
+         return kpis;
+            
+        }catch(err)
+        {
+            const msg = err instanceof Error ? err.message : "Couldn't load data!";
+            setError(msg);  
+            return null;
+        }finally{ setIsLoading(false)}
+       
+    },[]);
+  
   
 
 
@@ -135,7 +158,8 @@ export function usePlant()
         deletePlant,
         filterData,
         sortPlants,
-        filterByCriticalStock
+        filterByCriticalStock,
+        getDashoardKPIs
     }
       
 

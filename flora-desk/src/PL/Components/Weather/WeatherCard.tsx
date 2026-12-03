@@ -12,17 +12,17 @@ export default function WeatherCard({ weather, getWeatherByName, getCities }: an
     useEffect(() => {
 
         getWeatherByName(CityName)
-        console.log(weather,CityName)
     }, [CityName])
     return (
         
-        <article aria-labelledby="weather-widget-title" className="lg:col-span-5 bg-linear-to-br to-green-500 via-green-800 from-green-950 text-white rounded-2xl p-5 sm:p-6 shadow-md flex flex-col justify-between relative overflow-hidden">
+        <article aria-labelledby="weather-widget-title" 
+        className=" bg-linear-to-br to-green-500 via-green-800 from-green-950 text-white rounded-2xl p-5 sm:p-6 shadow-md flex flex-col justify-between relative overflow-hidden">
 
             <div className="relative z-10 space-y-3">
                 <div className="flex items-center justify-between gap-2">
                     <div className="flex items-center gap-2">
                         <span className="p-1.5 rounded-lg bg-white/10 text-emerald-300">
-                            <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                                 <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z" />
                             </svg>
                         </span>
@@ -61,9 +61,9 @@ export default function WeatherCard({ weather, getWeatherByName, getCities }: an
                             viewBox="0 0 24 24"
                             fill="none"
                             stroke="currentColor"
-                            stroke-width="2"
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
+                            strokeWidth="2"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
                         >
                             <circle cx="11" cy="11" r="8"></circle>
                             <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
@@ -78,7 +78,7 @@ export default function WeatherCard({ weather, getWeatherByName, getCities }: an
 
                 <div className="hidden py-4 px-4 rounded-xl bg-rose-950/60 border border-rose-400/30 text-rose-100 space-y-2">
                     <div className="flex items-start gap-2.5">
-                        <svg className="w-5 h-5 text-rose-300 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <svg className="w-5 h-5 text-rose-300 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                             <circle cx="12" cy="12" r="10" /><line x1="12" y1="8" x2="12" y2="12" /><line x1="12" y1="16" x2="12.01" y2="16" />
                         </svg>
                         <div>

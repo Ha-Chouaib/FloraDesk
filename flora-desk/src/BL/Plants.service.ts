@@ -1,5 +1,5 @@
 import { PlantsAPIs } from "../FetchData/Plants/plantData";
-import type { Plant , AddEditPlantDto,PlantsSaerchParams} from "../Types/Plants.types";
+import type { Plant , AddEditPlantDto,PlantsSaerchParams, PlantKPI} from "../Types/Plants.types";
 
 export const PlantService = {
 
@@ -49,6 +49,10 @@ export const PlantService = {
         if(plant.price < 0) throw new Error("The Price shouldn't be less than zero! please enter a positive integer");
         if(plant.quantity < 0) throw new Error("The Quantity shouldn't be less than zero! please enter a positive integer");
         if(plant.name.length === 0 ) throw new Error("The name is required to complete this operation");
+    },
+    async getKPIs():Promise<PlantKPI>
+    {
+        return await PlantsAPIs.getPlantsKpis()
     }
 
 }

@@ -1,9 +1,11 @@
 export type PlantCategory = "Aromatique"| "Plante d'intérieur"|"Arbre fruitier"|"Succulente";
 export type WateringStatus = "Fréquent" | "Faible" | "Modéré";
 export type PlantSortOptions = "nameAsc" | "nameDesc" | "priceAsc" | "priceDesc" | "qunatityAsc" | "quantityDesc";
+export type KpiIconKey = "plants" | "boxes" | "value" | "alert";
 
 export type AddEditPlantDto = Omit<Plant, 'id'>;
 export type PlantsSaerchParams = {
+    
     name:string | null;
     category:PlantCategory | null;
     watering:WateringStatus | null;
@@ -25,4 +27,22 @@ export interface Plant{
     price: number,
     image:string
    
+}
+
+
+export interface KpiItem {
+  label: string;
+  value: string;
+  iconKey: KpiIconKey;
+  cardStyle: string;
+  iconWrapperStyle: string;
+  labelStyle: string;
+  valueStyle: string;
+}
+
+export interface DashboardKpiObject {
+  totalplantReferences: KpiItem;
+  totalUnitsOnStock: KpiItem;
+  inventoryValue: KpiItem;
+  criticalStock: KpiItem;
 }
