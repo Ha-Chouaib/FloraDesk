@@ -1,4 +1,4 @@
-import {createContext,type ReactNode} from 'react'
+import {createContext,useContext,type ReactNode} from 'react'
 import { useWeather } from '../CustomHooks/useWeather'
 
 type WeatherContextType = ReturnType<typeof useWeather>;
@@ -13,4 +13,13 @@ export function WeatherProvider({children}:{children:ReactNode})
             {children}
         </WeatherContex.Provider>
     )
+}
+
+
+export function useWeatherContext() {
+  const context = useContext(WeatherContex);
+  if (!context) {
+    throw new Error("usePlantContext must be used within a PlantProvider");
+  }
+  return context;
 }

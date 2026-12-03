@@ -1,6 +1,11 @@
 import StatCard from "../Components/dashboard/StatCard"
 import WeatherCard from "../Components/Weather/WeatherCard"
+import { useWeatherContext } from "../Context/WeatherContext"
+
 export default function Dashboard() {
+
+  const {weather,getWeatherByName,getCities}=useWeatherContext();
+  
   return (
     <div className="grow bg-white flex flex-row gap-4 flex-wrap  p-10">
       <div className=" grow flex flex-col gap-2 p-5 min-w-100">
@@ -17,7 +22,7 @@ export default function Dashboard() {
 
       </div>
       <div>
-        <WeatherCard />
+        <WeatherCard weather={weather} getWeatherByName={getWeatherByName} getCities={getCities}/>
       </div>
     </div>
   )

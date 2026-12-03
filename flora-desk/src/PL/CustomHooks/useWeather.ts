@@ -1,6 +1,7 @@
 import { useState , useCallback } from "react";
 import type { Weather } from "../../Types/weather.types";
 import { WeatherService } from "../../BL/Weather.service";
+import { CityData } from "../../FetchData/Cities/cityData";
 
 export function useWeather()
 {
@@ -46,6 +47,9 @@ export function useWeather()
        
 
     },[]);
-    return{ weather, isLoading, error, getWeatherById, getWeatherByName}
+    const getCities = useCallback(()=>{
+        return CityData.getAll();
+    },[])
+    return{ weather, isLoading, error, getWeatherById, getWeatherByName,getCities}
 
 }
