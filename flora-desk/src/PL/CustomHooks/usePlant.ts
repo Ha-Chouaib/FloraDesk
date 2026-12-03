@@ -99,22 +99,24 @@ export function usePlant()
         ,[]); 
 
     const sortPlants = useCallback((sortBy:PlantSortOptions)=>{
-
+            console.log(Plants);
             switch(sortBy)
             {
-                case "nameAsc":setPlants(prev => prev.sort((a,b) => a.name.localeCompare(b.name)));
+                case "nameAsc":setPlants( Plants.sort((a,b) => a.name.localeCompare(b.name)));
                 break;
-                case "nameDesc":setPlants(prev => prev.sort((a,b) => b.name.localeCompare(a.name)));
+                case "nameDesc":setPlants( Plants.sort((a,b) => b.name.localeCompare(a.name)));
                 break;
-                case "priceAsc":setPlants(prev => prev.sort((a,b)=> a.price - b.price));
+                case "priceAsc":setPlants( Plants.sort((a,b)=> a.price - b.price));
                 break;
-                case "priceDesc":setPlants(prev => prev.sort((a,b)=> b.price - a.price));
+                case "priceDesc":setPlants( Plants.sort((a,b)=> b.price - a.price));
                 break;
-                case "quantityDesc":setPlants(prev => prev.sort((a,b)=> a.quantity - b.quantity));
+                case "quantityDesc":setPlants( Plants.sort((a,b)=> a.quantity - b.quantity));
                 break;
-                case "qunatityAsc":setPlants(prev => prev.sort((a,b)=> b.quantity - a.quantity));
+                case "qunatityAsc":setPlants( Plants.sort((a,b)=> b.quantity - a.quantity));
                 break;
             }
+            console.log(Plants);
+
     },[]);
 
 

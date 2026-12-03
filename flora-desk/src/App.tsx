@@ -5,13 +5,12 @@ import { PlantProvider } from "./PL/Context/PlantsContext"
 
 import {BrowserRouter,Routes,Route} from 'react-router'
 import './index.css'
-import { WeatherService } from "./BL/Weather.service"
 import { useEffect } from "react"
 
 function App() {
 
 useEffect(()=>{
-  console.log(WeatherService.getCityWeatherById(2))
+  
 },[])
 
   return (
