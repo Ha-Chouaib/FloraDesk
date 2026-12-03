@@ -1,7 +1,11 @@
 import { Link } from "react-router"
+import AddEditPlantModal from "./Plants/AddEditPlantModal"
+import { useState } from "react"
 
-Link
+
 export default function Nabar() {
+
+  const [isOpen, setIsOpen] = useState(false)
   return (
 
     <header className="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-stone-200 shadow-xs">
@@ -42,9 +46,8 @@ export default function Nabar() {
               <span>CSV</span>
             </button>
 
-            <button
+            <button onClick={()=>{setIsOpen(true)}}
               type="button"
-              id="btn-open-add-modal"
               className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-semibold text-white bg-linear-to-br from-green-700 via-green-700  to-green-950 active:scale-95 rounded-xl shadow-sm cursor-pointer"
             >
               <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -56,6 +59,7 @@ export default function Nabar() {
 
         </nav>
       </div>
+      <AddEditPlantModal isOpen={isOpen} setIsOpen={setIsOpen}/>
     </header>
 
   )
