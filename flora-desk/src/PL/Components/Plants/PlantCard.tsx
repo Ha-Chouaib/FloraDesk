@@ -4,7 +4,7 @@ export default function PlantCard() {
       
       <div className="relative aspect-16/10 bg-stone-100 overflow-hidden">
         <img
-          src="https://unsplash.com"
+          src="https://images.unsplash.com/photo-1600857544200-b2f666a9a2ec?auto=format&fit=crop&w=600&q=80"
           alt="Photo de Monstera Deliciosa"
           loading="lazy"
           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"

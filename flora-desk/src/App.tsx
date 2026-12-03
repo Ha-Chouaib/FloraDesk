@@ -4,9 +4,14 @@ import Nabar from "./PL/Components/Navbar"
 
 import {BrowserRouter,Routes,Route} from 'react-router'
 import './index.css'
+import { WeatherService } from "./BL/Weather.service"
+import { useEffect } from "react"
 
 function App() {
 
+useEffect(()=>{
+  console.log(WeatherService.getCityWeatherById(2))
+},[])
 
   return (
     <div className="bg-black w-screen min-h-screen flex flex-col justify-between ">
