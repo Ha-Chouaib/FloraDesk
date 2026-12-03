@@ -9,7 +9,7 @@ function App() {
 
 
   return (
-    <div className="bg-black w-screen h-screen flex flex-col justify-between ">
+    <div className="bg-black w-screen min-h-screen flex flex-col justify-between ">
       <BrowserRouter>
       <Nabar/>
         <Routes>
