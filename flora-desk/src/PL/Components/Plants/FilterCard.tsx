@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react"
 
 
-export default function FilterCard({ filterData,sortPlants }: any) {
+export default function FilterCard({ filterData,filterByCritcalStock,sortPlants }: any) {
 
     const [plantName, setPlantName] = useState<string | null>(null);
     const [plantCategory, setPlantCategory] = useState<string | null>(null);
@@ -25,8 +25,12 @@ export default function FilterCard({ filterData,sortPlants }: any) {
 
                 <label className="inline-flex items-center gap-2.5 cursor-pointer select-none self-start sm:self-auto bg-stone-50 hover:bg-stone-100 border border-stone-200 px-3.5 py-2 rounded-xl transition">
                     <input
+                        onChange={(e)=>{
+                            if(e.currentTarget.checked) filterByCritcalStock();
+                            else  filterData(plantName,plantCategory,WateringStatus);
+
+                        }}
                         type="checkbox"
-                        
                         className="w-4 h-4 rounded text-rose-600 border-stone-300 focus:ring-rose-500"
                     />
                     <span className="text-xs sm:text-sm font-semibold text-stone-700 flex items-center gap-1.5">

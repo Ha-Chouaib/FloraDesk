@@ -19,25 +19,24 @@ export default function WeatherCard() {
 
                 <div className="grid grid-cols-1 sm:grid-cols-12 gap-2">
                     <div className="sm:col-span-5">
-                        <label className="">Villes rapides du Maroc
-                            <select
-                                
-                                className="w-full h-10 px-3 rounded-xl bg-white/10 border border-white/20 text-white text-sm font-medium focus:outline-none focus:ring-2 focus:ring-emerald-400 transition [&>option]:text-stone-900"
-                            >
-                                <option value="Youssoufia">Choose city</option>
-                                
-                            </select>
+                        <label >
+                            <small>Villes rapides du Maroc</small>
+                            <input className="w-full h-10 px-3 rounded-xl bg-white/10 border border-white/20 text-white text-sm font-medium focus:outline-none focus:ring-2 focus:ring-emerald-400 transition [&>option]:text-stone-900"
+                                list="cities" id="browser-choice" name="browser-choice" />
+
+                            <datalist id="cities">
+                                <option value="Chrome">Chrome</option>
+                                <option value="Firefox">Firefox</option>
+                                <option value="Safari">Safari</option>
+                            </datalist>
                         </label>
+
                     </div>
 
                 </div>
             </div>
 
             <div id="weather-content" aria-live="polite" className="relative z-10 mt-5 flex-1 flex flex-col justify-center">
-                {/* <div id="weather-loading" className="py-6 flex flex-col items-center justify-center text-center gap-2.5">
-                    <div className="w-8 h-8 border-3 border-emerald-300/30 border-t-emerald-300 rounded-full animate-spin" role="status" aria-label="Chargement de la météo"></div>
-                    <p className="text-sm text-emerald-100/90">Récupération des données climatiques...</p>
-                </div> */}
 
                 <div className="hidden py-4 px-4 rounded-xl bg-rose-950/60 border border-rose-400/30 text-rose-100 space-y-2">
                     <div className="flex items-start gap-2.5">
@@ -58,34 +57,34 @@ export default function WeatherCard() {
                     </button>
                 </div>
 
-                <div  className="space-y-4">
+                <div className="space-y-4">
                     <div className="flex items-center justify-between gap-4">
                         <div>
                             <div className="flex items-baseline gap-2">
-                                <span  className="font-display font-bold text-xl sm:text-2xl text-white">Youssoufia</span>
-                                <span  className="text-xs text-emerald-200/80 font-medium">Maroc</span>
+                                <span className="font-display font-bold text-xl sm:text-2xl text-white">Youssoufia</span>
+                                <span className="text-xs text-emerald-200/80 font-medium">Maroc</span>
                             </div>
-                            <p  className="text-xs sm:text-sm text-emerald-100/90 mt-0.5">Ciel dégagé</p>
+                            <p className="text-xs sm:text-sm text-emerald-100/90 mt-0.5">Ciel dégagé</p>
                         </div>
 
                         <div className="flex items-center gap-2.5">
-                            <span  className="text-3xl sm:text-4xl" aria-hidden="true">☀️</span>
-                            <span  className="font-display font-extrabold text-3xl sm:text-4xl tracking-tight">--°C</span>
+                            <span className="text-3xl sm:text-4xl" aria-hidden="true">☀️</span>
+                            <span className="font-display font-extrabold text-3xl sm:text-4xl tracking-tight">--°C</span>
                         </div>
                     </div>
 
                     <div className="grid grid-cols-3 gap-2 pt-2 border-t border-white/15 text-xs">
                         <div className="bg-white/10 rounded-xl p-2.5">
                             <span className="text-emerald-200/75 block">Vent</span>
-                            <span  className="font-bold text-sm text-white mt-0.5 block">-- km/h</span>
+                            <span className="font-bold text-sm text-white mt-0.5 block">-- km/h</span>
                         </div>
                         <div className="bg-white/10 rounded-xl p-2.5">
                             <span className="text-emerald-200/75 block">Précipitations</span>
-                            <span  className="font-bold text-sm text-white mt-0.5 block">-- mm</span>
+                            <span className="font-bold text-sm text-white mt-0.5 block">-- mm</span>
                         </div>
                         <div className="bg-white/10 rounded-xl p-2.5">
                             <span className="text-emerald-200/75 block">Humidité</span>
-                            <span  className="font-bold text-sm text-white mt-0.5 block">-- %</span>
+                            <span className="font-bold text-sm text-white mt-0.5 block">-- %</span>
                         </div>
                     </div>
 

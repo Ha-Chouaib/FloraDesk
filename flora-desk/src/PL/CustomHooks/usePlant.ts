@@ -118,6 +118,10 @@ export function usePlant()
             console.log(Plants);
 
     },[]);
+    const filterByCriticalStock = useCallback(()=>{
+        setPlants(prev => prev.filter(p => p.quantity <= 5));
+    },[])
+  
 
 
     return {
@@ -130,7 +134,8 @@ export function usePlant()
         findById,
         deletePlant,
         filterData,
-        sortPlants
+        sortPlants,
+        filterByCriticalStock
     }
       
 
