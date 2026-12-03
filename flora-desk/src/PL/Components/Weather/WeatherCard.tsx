@@ -36,7 +36,7 @@ export default function WeatherCard() {
                 </div>
             </div>
 
-            <div id="weather-content" aria-live="polite" className="relative z-10 mt-5 flex-1 flex flex-col justify-center">
+            <div className="relative z-10 mt-5 flex-1 flex flex-col justify-center">
 
                 <div className="hidden py-4 px-4 rounded-xl bg-rose-950/60 border border-rose-400/30 text-rose-100 space-y-2">
                     <div className="flex items-start gap-2.5">
