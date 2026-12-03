@@ -87,7 +87,7 @@ export default function PlantCard() {
               type="button"
               aria-label="Modifier Monstera Deliciosa"
               title="Modifier"
-              className="p-2 rounded-xl text-stone-600 hover:text-forest-900 hover:bg-forest-50 transition focus:outline-none focus:ring-2 focus:ring-forest-600"
+              className="p-2 rounded-xl text-stone-600 hover:text-green-800 hover:bg-green-600 transition focus:outline-none focus:ring-2 focus:ring-forest-600"
             >
               <svg
                 className="w-4 h-4"

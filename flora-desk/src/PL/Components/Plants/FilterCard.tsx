@@ -77,19 +77,19 @@ export default function FilterCard() {
             </div>
 
             <div role="group" aria-label="Filtrer par catégorie de plante" className="flex items-center gap-2 overflow-x-auto scrollbar-none pb-1">
-                <button type="button" className="cursor-pointer active active:scale-95 bg-stone-100 text-black px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition active:bg-green-700 active:text-white shadow-xs">
+                <button type="button" className="focus:bg-green-700 focus:text-white cursor-pointer  active:scale-95 bg-stone-100 text-black px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition active:bg-green-700 active:text-white shadow-xs">
                     Toutes
                 </button>
-                <button type="button"  className="cursor-pointer active:scale-95 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap transition bg-stone-100 text-stone-700 hover:bg-stone-200">
+                <button type="button"  className="focus:bg-green-700 focus:text-white cursor-pointer active:scale-95 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap transition bg-stone-100 text-stone-700 hover:bg-stone-200">
                     Plante d'intérieur
                 </button>
-                <button type="button"  className="cursor-pointer active:scale-95 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap transition bg-stone-100 text-stone-700 hover:bg-stone-200">
+                <button type="button"  className="focus:bg-green-700 focus:text-white cursor-pointer active:scale-95 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap transition bg-stone-100 text-stone-700 hover:bg-stone-200">
                     Aromatique
                 </button>
-                <button type="button"  className="cursor-pointer active:scale-95 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap transition bg-stone-100 text-stone-700 hover:bg-stone-200">
+                <button type="button"  className="focus:bg-green-700 focus:text-white cursor-pointer active:scale-95 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap transition bg-stone-100 text-stone-700 hover:bg-stone-200">
                     Arbre fruitier
                 </button>
-                <button type="button"  className="cursor-pointer active:scale-95 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap transition bg-stone-100 text-stone-700 hover:bg-stone-200">
+                <button type="button"  className="focus:bg-green-700 focus:text-white cursor-pointer active:scale-95 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap transition bg-stone-100 text-stone-700 hover:bg-stone-200">
                     Succulente
                 </button>
             </div>
