@@ -83,8 +83,9 @@ export function usePlant()
                 setIsLoading(true);
                 setError(null);
                 const searchParams:PlantsSaerchParams = {name:searchTerm,category:category,watering:status}
-                const DATA = await PlantService.FilterData(searchParams);
-                return DATA;
+                const data = await PlantService.FilterData(searchParams);
+                if(data) setPlants(data)
+                return data;
 
             }catch(err)
             {
