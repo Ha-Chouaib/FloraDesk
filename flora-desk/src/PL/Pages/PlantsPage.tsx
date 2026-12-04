@@ -5,14 +5,14 @@ import { usePlantContext } from "../Context/PlantsContext"
 import { useEffect } from "react";
 
 export default function PlantsPage() {
-    const {Plants,filterData,sortPlants,filterByCriticalStock} = usePlantContext();
+    const {Plants,filterData,filterByCriticalStock} = usePlantContext();
     useEffect(()=>{
-      filterData(null,null,null);
+      filterData(null,null,null,null);
     },[])
   return (
     <div className="grow bg-white/95 p-10  min-h-screen flex flex-col gap-10 ">
 
-      <FilterCard filterData={filterData} filterByCritcalStock={filterByCriticalStock} sortPlants={sortPlants}/>
+      <FilterCard filterData={filterData} filterByCritcalStock={filterByCriticalStock} />
       <div className="flex flex-col gap-3 ">
         <PaginationPanel/>
         <div className="grid grid-cols-[repeat(auto-fit,minmax(300px,1fr))] gap-5">

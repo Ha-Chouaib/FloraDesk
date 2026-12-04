@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react"
 
 
-export default function FilterCard({ filterData,filterByCritcalStock,sortPlants }: any) {
+export default function FilterCard({ filterData,filterByCritcalStock }: any) {
 
     const [plantName, setPlantName] = useState<string | null>(null);
     const [plantCategory, setPlantCategory] = useState<string | null>(null);
@@ -9,10 +9,11 @@ export default function FilterCard({ filterData,filterByCritcalStock,sortPlants 
     const [sortOptions, setSortOptions] = useState<string >("");
 
     useEffect(()=>{
-        sortPlants(sortOptions)
-        filterData(plantName,plantCategory,WateringStatus);
+        
+        filterData(plantName,plantCategory,WateringStatus,sortOptions);
+       
     },[plantName,plantCategory,WateringStatus,sortOptions])
-
+   
     return (
         <section aria-labelledby="inventory-controls-heading" className="bg-white rounded-2xl p-4 sm:p-6 border border-stone-200/90 shadow-xs space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
@@ -45,7 +46,7 @@ export default function FilterCard({ filterData,filterByCritcalStock,sortPlants 
                     <label className="">
                         <small>Rechercher une plante par nom </small>
                         <div className="flex items-center justify-center">
-                            <svg className="w-4 h-4 text-stone-400 absolute left-3.5 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <svg className="w-4 h-4 text-stone-400 absolute left-3.5 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                                 <circle cx="11" cy="11" r="8" /><line x1="21" y1="21" x2="16.65" y2="16.65" />
                             </svg>
                             <input
