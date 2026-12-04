@@ -7,7 +7,7 @@ export function usePlant()
 {
     const [Plants,setPlants] = useState<Plant[]>([]);
     const [IsLoading, setIsLoading]= useState<boolean>(false);
-    const [error , setError] = useState<string | null>(null);
+    const [errorMsg , setError] = useState<string | null>(null);
 
     const  addNew = useCallback(
         async (plant:Plant) : Promise<Plant | null>=>{
@@ -150,7 +150,7 @@ export function usePlant()
     return {
         Plants,
         IsLoading,
-        error,
+        error: errorMsg,
 
         addNew,
         updatePlant,

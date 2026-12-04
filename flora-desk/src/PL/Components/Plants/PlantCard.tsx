@@ -10,7 +10,7 @@ export default function PlantCard({ plant }: PlantCardProps) {
 
             <div className="relative aspect-16/10 bg-stone-100 overflow-hidden">
                 <img
-                    src={plant.image}
+                    src={plant.image || "https://images.unsplash.com/photo-1515586000433-45406d8e6662?auto=format&fit=crop&w=600&q=80"}
                     loading="lazy"
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                 />

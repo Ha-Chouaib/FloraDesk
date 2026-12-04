@@ -1,13 +1,18 @@
 import { useEffect, useState } from "react";
 import type{ PlantCategory , WateringStatus,Exposition, Plant} from "../../../Types/Plants.types";
+import { ValidatePlant } from "../../Validation/PlantValidation";
+import { usePlantContext } from "../../Context/PlantsContext";
+
 export default function AddEditPlantModal({isOpen, setIsOpen,isUpdateMode,plantToUpdate}:any) {
+
+const {addNew,updatePlant,error:errorMsg} = usePlantContext();
 
 const [id, setId] = useState<string>('');
 const [name, setName] = useState<string>('');
 const [scientificName, setScientificName] = useState<string>('');
 const [category, setCategory] = useState<PlantCategory>('' as PlantCategory); 
 const [exposition, setExposition] = useState<Exposition>('' as Exposition);
-const [watering, setWatering] = useState<WateringStatus>('' as WateringStatus); 
+const [watering, setWatering] = useState<WateringStatus>('Fréquent'); 
 const [quantity, setQuantity] = useState<number>(0);
 const [price, setPrice] = useState<number>(0);
 const [Image, setImage] = useState<string>('');
@@ -40,7 +45,7 @@ const newPlant: Plant = {
 };
 
 function collectData() {
-  newPlant.id = id || crypto.randomUUID();
+  newPlant.id = id ;
   newPlant.name = name.trim();
   newPlant.scientificName = scientificName.trim();
   newPlant.category = category;
@@ -49,6 +54,42 @@ function collectData() {
   newPlant.quantity = quantity;
   newPlant.price = price;
   newPlant.image = Image.trim();
+}
+function validateAll():string | null
+{
+  return ValidatePlant.validateName(newPlant.name) ?? ValidatePlant.validateScientificName(newPlant.scientificName)??
+          ValidatePlant.validateCategory(newPlant.category) ?? ValidatePlant.validateExposition(newPlant.exposition) ??
+          ValidatePlant.validateWatering(newPlant.watering) ?? ValidatePlant.validateQuantity(newPlant.quantity) ??
+          ValidatePlant.validatePrice(newPlant.price) ?? ValidatePlant.validateImage(newPlant.image);
+       
+}
+function save()
+{
+   //are you sure
+
+  collectData();
+  const validationError =  validateAll();
+  if(validationError)
+  {
+    //back to sweet alert
+    console.log("invalid: "+ validationError);
+    return;
+  }
+ 
+  if(isUpdateMode)
+  {
+    updatePlant(newPlant.id,newPlant);
+  }else
+  {
+    addNew(newPlant);
+  }
+  if(errorMsg)
+  {
+    console.log("operation failed: "+errorMsg);
+  }else
+  {
+    console.log("operation succeeded");
+  }
 }
 
   if(!isOpen) return
@@ -171,7 +212,8 @@ function collectData() {
               cursor-pointer active:scale-95 text-botanical-text transition-colors">
               Cancel
             </button>
-            <button type="button" id="form-submit-btn" className="px-6 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-botanical-bg font-semibold text-sm transition-colors shadow-sm">
+            <button onClick={()=>{save()}}
+             type="button" className="px-6 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-botanical-bg font-semibold text-sm transition-colors shadow-sm">
               Save Plant to Inventory
             </button>
           </div>
