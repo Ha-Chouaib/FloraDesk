@@ -2,6 +2,7 @@ import { useState } from "react";
 import type { Plant } from "../../../Types/Plants.types";
 import AddEditPlantModal from "./AddEditPlantModal";
 import { usePlantContext } from "../../Context/PlantsContext";
+import Swal from "sweetalert2";
 export interface PlantCardProps {
     plant: Plant;
 
@@ -12,7 +13,48 @@ export interface PlantCardProps {
 export default function PlantCard({ plant }: PlantCardProps) {
 
     const [isOpen, setIsOpen] = useState(false)
-    const {deletePlant} = usePlantContext();
+    const {deletePlant , error:errMsg} = usePlantContext();
+   
+async function _deletePlant() {
+  const result = await Swal.fire({
+    title: 'Are you sure?',
+    text: 'This plant will be permanently deleted.',
+    icon: 'warning',
+    showCancelButton: true,
+    confirmButtonColor: '#d33',
+    cancelButtonColor: '#3085d6',
+    confirmButtonText: 'Yes, delete it!',
+  });
+
+  if (!result.isConfirmed) return;
+
+  Swal.fire({
+    title: 'Deleting...',
+    allowOutsideClick: false,
+    didOpen: () => {
+      Swal.showLoading();
+    },
+  });
+
+  await deletePlant(plant.id);
+
+  if (errMsg) {
+    await Swal.fire({
+      title: 'Delete Failed',
+      text: errMsg,
+      icon: 'error',
+      confirmButtonText: 'OK',
+    });
+  } else {
+    await Swal.fire({
+      title: 'Deleted!',
+      text: 'The plant has been deleted.',
+      icon: 'success',
+      timer: 2000,
+      showConfirmButton: false,
+    });
+  }
+}
 
     return (
         <article className="group bg-white min-w-63 rounded-2xl  ring-1 ring-black/30 shadow-xs hover:shadow-md transition-all duration-200 flex flex-col overflow-hidden">
@@ -115,7 +157,7 @@ export default function PlantCard({ plant }: PlantCardProps) {
                             </svg>
                         </button>
 
-                        <button onClick={(_=>{ deletePlant(plant.id)})}
+                        <button onClick={(_=>{ _deletePlant()})}
                             type="button"
                             aria-label="Supprimer Monstera Deliciosa"
                             title="Supprimer"
