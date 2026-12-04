@@ -1,5 +1,44 @@
+import { useEffect, useState } from "react";
+import type{ PlantCategory , WateringStatus,Exposition} from "../../../Types/Plants.types";
+export default function AddEditPlantModal({isOpen, setIsOpen,isUpdateMode,plantToUpdate}:any) {
 
-export default function AddEditPlantModal({isOpen, setIsOpen}:any) {
+const [id, setId] = useState<string>('');
+const [name, setName] = useState<string>('');
+const [scientificName, setScientificName] = useState<string>('');
+const [category, setCategory] = useState<PlantCategory>('' as PlantCategory); 
+const [exposition, setExposition] = useState<Exposition>('' as Exposition);
+const [watering, setWatering] = useState<WateringStatus>('' as WateringStatus); 
+const [quantity, setQuantity] = useState<number>(0);
+const [price, setPrice] = useState<number>(0);
+const [Image, setImage] = useState<string>('');
+
+useEffect(()=>{
+  if(isUpdateMode)
+  {
+    setId(plantToUpdate.id);
+    setName(plantToUpdate.name)
+    setScientificName(plantToUpdate.scientificName);
+    setCategory(plantToUpdate.category);
+    setExposition(plantToUpdate.exposition);
+    setWatering(plantToUpdate.watering);
+    setQuantity(plantToUpdate.quantity);
+    setPrice(plantToUpdate.price);
+    setImage(plantToUpdate.image);
+  }
+},[isUpdateMode])
+
+  const NewPlant ={ 
+    id: id, name: name,
+    scientificName: scientificName,
+    category: category,
+    exposition: exposition,
+    watering: watering,
+    quantity: quantity,
+    price: price,
+    image:Image
+  }
+
+
   if(!isOpen) return
   return (
     <div className="fixed top-0 left-0 w-full h-screen z-50 flex items-center justify-center bg-emerald-950/65 p-4 backdrop-blur-md transition-opacity duration-300 ">
@@ -15,16 +54,17 @@ export default function AddEditPlantModal({isOpen, setIsOpen}:any) {
          
         </div>
 
-        <form id="plant-crud-form" className="bg-botanical-surface border border-botanical-border rounded-2xl p-5 sm:p-8 space-y-6">
-          <input type="hidden" id="plant-id-input" value="" />
+        <form onSubmit={(e)=>{ e.preventDefault()}} className="bg-botanical-surface border border-botanical-border rounded-2xl p-5 sm:p-8 space-y-6">
+         
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
             <div>
               <label className="block text-sm font-medium text-botanical-text mb-1.5">
                 Common Name <span className="text-red-400" aria-hidden="true">*</span>
 
-                <input id="plant-common-name" name="commonName" type="text" required placeholder="e.g., Monstera Deliciosa" aria-describedby="err-common-name" className="w-full px-4 py-2.5 rounded-xl bg-botanical-elevated border border-botanical-border text-sm text-botanical-text placeholder:text-botanical-muted/50 focus:border-emerald-400" />
-                <p id="err-common-name" className="hidden text-xs text-red-400 mt-1.5" role="alert"></p>
+                <input value={name} onChange={(e)=>{ setName(e.currentTarget.value.trim())}}
+                 name="commonName" type="text" required placeholder="e.g., Monstera Deliciosa"  className="w-full px-4 py-2.5 rounded-xl bg-botanical-elevated border border-botanical-border text-sm text-botanical-text placeholder:text-botanical-muted/50 focus:border-emerald-400" />
+              
               </label>
             </div>
 
@@ -32,8 +72,8 @@ export default function AddEditPlantModal({isOpen, setIsOpen}:any) {
               <label className="block text-sm font-medium text-botanical-text mb-1.5">
                 Scientific Name <span className="text-xs text-botanical-muted font-normal">(Optional)</span>
 
-                <input id="plant-scientific-name" name="scientificName" type="text" placeholder="e.g., Monstera deliciosa" aria-describedby="err-scientific-name" className="w-full px-4 py-2.5 rounded-xl bg-botanical-elevated border border-botanical-border text-sm italic text-botanical-text placeholder:text-botanical-muted/50 placeholder:not-italic focus:border-emerald-400" />
-                <p id="err-scientific-name" className="hidden text-xs text-red-400 mt-1.5" role="alert"></p>
+                <input value={scientificName}  onChange={(e)=>{ setScientificName(e.currentTarget.value.trim())}}
+                  name="scientificName" type="text" placeholder="e.g., Monstera deliciosa"  className="w-full px-4 py-2.5 rounded-xl bg-botanical-elevated border border-botanical-border text-sm italic text-botanical-text placeholder:text-botanical-muted/50 placeholder:not-italic focus:border-emerald-400" />
               </label>
             </div>
 
@@ -41,12 +81,13 @@ export default function AddEditPlantModal({isOpen, setIsOpen}:any) {
               <label className="block text-sm font-medium text-botanical-text mb-1.5">
                 Category <span className="text-red-400" aria-hidden="true">*</span>
 
-                <select name="category" required aria-describedby="err-category" className="w-full px-4 py-2.5 rounded-xl bg-botanical-elevated border border-botanical-border text-sm text-botanical-text focus:border-emerald-400">
+                <select value={category} onChange={(e)=>{ setCategory(e.currentTarget.value.trim() as PlantCategory)}}
+                name="category" required  className="w-full bg-black px-4 py-2.5 rounded-xl bg-botanical-elevated border border-botanical-border text-sm text-botanical-text focus:border-emerald-400">
                   <option value="">-- Select Category --</option>
-                  <option value="Indoor plants">Indoor plants</option>
-                  <option value="Aromatic plants">Aromatic plants</option>
-                  <option value="Fruit trees">Fruit trees</option>
-                  <option value="Succulents">Succulents</option>
+                  <option value="Aromatique">Aromatique</option>
+                  <option value="Plante d'intérieur">Plante d'intérieur</option>
+                  <option value="Arbre fruitier">Arbre fruitier</option>
+                  <option value="Succulente">Succulente</option>
                 </select>
               </label>
               <p className="hidden text-xs text-red-400 mt-1.5" role="alert"></p>
@@ -56,25 +97,25 @@ export default function AddEditPlantModal({isOpen, setIsOpen}:any) {
               <label className="block text-sm font-medium text-botanical-text mb-1.5">
                 Light Exposure <span className="text-red-400" aria-hidden="true">*</span>
 
-                <select id="plant-exposure" name="exposure" required aria-describedby="err-exposure" className="w-full px-4 py-2.5 rounded-xl bg-botanical-elevated border border-botanical-border text-sm text-botanical-text focus:border-emerald-400">
+                <select value={exposition}  onChange={(e)=>{ setExposition(e.currentTarget.value.trim() as Exposition)}}
+                name="exposition" required  className="w-full bg-black px-4 py-2.5 rounded-xl bg-botanical-elevated border border-botanical-border text-sm text-botanical-text focus:border-emerald-400">
                   <option value="">-- Select Light Exposure --</option>
-                  <option value="Full Sun">Full Sun</option>
-                  <option value="Partial Shade">Partial Shade</option>
-                  <option value="Bright Indirect">Bright Indirect</option>
-                  <option value="Shade">Shade</option>
+                  <option value="Mi-ombre">Mi-ombre</option>
+                  <option value="Ombre">Ombre</option>
+                  <option value="Lumière indirecte">Lumière indirecte</option>
+                  <option value="Plein soleil">Plein soleil</option>
                 </select>
               </label>
-              <p id="err-exposure" className="hidden text-xs text-red-400 mt-1.5" role="alert"></p>
             </div>
 
             <div>
               <label className="block text-sm font-medium text-botanical-text mb-1.5">
                 Stock Quantity <span className="text-red-400" aria-hidden="true">*</span>
 
-                <input id="plant-quantity" name="quantity" type="number" min="0" step="1" required placeholder="e.g., 12" aria-describedby="err-quantity hint-quantity" className="w-full px-4 py-2.5 rounded-xl bg-botanical-elevated border border-botanical-border text-sm font-mono text-botanical-text placeholder:text-botanical-muted/50 focus:border-emerald-400" />
+                <input value={quantity} onChange={(e)=>{ setQuantity(Number(e.currentTarget.value))}}
+                 name="quantity" type="number" min="0" step="1" required placeholder="e.g., 12"  className="w-full px-4 py-2.5 rounded-xl bg-botanical-elevated border border-botanical-border text-sm font-mono text-botanical-text placeholder:text-botanical-muted/50 focus:border-emerald-400" />
               </label>
               <p id="hint-quantity" className="text-[11px] text-botanical-muted mt-1">Quantities &le; 5 automatically trigger a "Stock critique" alert.</p>
-              <p id="err-quantity" className="hidden text-xs text-red-400 mt-1" role="alert"></p>
             </div>
 
             <div>
@@ -82,18 +123,23 @@ export default function AddEditPlantModal({isOpen, setIsOpen}:any) {
                 Unit Price (DH) <span className="text-red-400" aria-hidden="true">*</span>
 
                 <div className="relative">
-                  <input id="plant-price" name="unitPrice" type="number" min="0.5" step="0.5" required placeholder="e.g., 145.00" aria-describedby="err-price" className="w-full pl-4 pr-12 py-2.5 rounded-xl bg-botanical-elevated border border-botanical-border text-sm font-mono text-botanical-text placeholder:text-botanical-muted/50 focus:border-emerald-400" />
+                  <input value={price} onChange={(e)=>{ setPrice(Number(e.currentTarget.value))}}
+                   name="unitPrice" type="number" min="0.5" step="0.5" required placeholder="e.g., 145.00"  className="w-full pl-4 pr-12 py-2.5 rounded-xl bg-botanical-elevated border border-botanical-border text-sm font-mono text-botanical-text placeholder:text-botanical-muted/50 focus:border-emerald-400" />
                   <span className="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs font-mono text-botanical-muted">DH</span>
                 </div>
               </label>
-              <p id="err-price" className="hidden text-xs text-red-400 mt-1.5" role="alert"></p>
             </div>
 
             <div>
               <label className="block text-sm font-medium text-botanical-text mb-1.5">
-                Last Watered Date
-
-                <input id="plant-watered-date" name="lastWatered" type="date" className="w-full px-4 py-2.5 rounded-xl bg-botanical-elevated border border-botanical-border text-sm font-mono text-botanical-text focus:border-emerald-400" />
+                Watering State
+                
+                <select value={watering}  onChange={(e)=>{ setWatering(e.currentTarget.value.trim() as WateringStatus)}}
+                name="watering" required  className="w-full px-4 bg-black py-2.5 rounded-xl bg-botanical-elevated border border-botanical-border text-sm text-botanical-text focus:border-emerald-400">
+                  <option value="Fréquent">Fréquent</option>
+                  <option value="Faible">Faible</option>
+                  <option value="Modéré">Modéré</option>
+                </select>
               </label>
             </div>
 
@@ -101,9 +147,9 @@ export default function AddEditPlantModal({isOpen, setIsOpen}:any) {
               <label className="block text-sm font-medium text-botanical-text mb-1.5">
                 Image URL <span className="text-xs text-botanical-muted font-normal">(Optional)</span>
 
-                <input id="plant-image-url" name="imageUrl" type="url" placeholder="https://example.com/plant.jpg" aria-describedby="err-image-url" className="w-full px-4 py-2.5 rounded-xl bg-botanical-elevated border border-botanical-border text-sm text-botanical-text placeholder:text-botanical-muted/50 focus:border-emerald-400" />
+                <input value={Image} onChange={(e)=>{ setImage(e.currentTarget.value.trim())}}
+                 name="imageUrl" type="url" placeholder="https://example.com/plant.jpg"  className="w-full px-4 py-2.5 rounded-xl bg-botanical-elevated border border-botanical-border text-sm text-botanical-text placeholder:text-botanical-muted/50 focus:border-emerald-400" />
               </label>
-              <p id="err-image-url" className="hidden text-xs text-red-400 mt-1.5" role="alert"></p>
             </div>
           </div>
 
@@ -113,7 +159,7 @@ export default function AddEditPlantModal({isOpen, setIsOpen}:any) {
               cursor-pointer active:scale-95 text-botanical-text transition-colors">
               Cancel
             </button>
-            <button type="submit" id="form-submit-btn" className="px-6 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-botanical-bg font-semibold text-sm transition-colors shadow-sm">
+            <button type="button" id="form-submit-btn" className="px-6 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-botanical-bg font-semibold text-sm transition-colors shadow-sm">
               Save Plant to Inventory
             </button>
           </div>

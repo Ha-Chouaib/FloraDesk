@@ -1,7 +1,9 @@
 export type PlantCategory = "Aromatique"| "Plante d'intérieur"|"Arbre fruitier"|"Succulente";
 export type WateringStatus = "Fréquent" | "Faible" | "Modéré";
+export type Exposition = "Mi-ombre"|"Plein soleil"|"Lumière indirecte"|"Ombre";
 export type PlantSortOptions = "nameAsc" | "nameDesc" | "priceAsc" | "priceDesc" | "qunatityAsc" | "quantityDesc";
 export type KpiIconKey = "plants" | "boxes" | "value" | "alert";
+
 
 export type AddEditPlantDto = Omit<Plant, 'id'>;
 export type PlantsSaerchParams = {
