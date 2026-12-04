@@ -59,7 +59,7 @@ export default function Nabar() {
 
         </nav>
       </div>
-      <AddEditPlantModal isOpen={isOpen} setIsOpen={setIsOpen}/>
+      <AddEditPlantModal isOpen={isOpen} setIsOpen={setIsOpen} isUpdateMode={false} plantToUpdate={null}/>
     </header>
 
   )

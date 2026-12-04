@@ -1,13 +1,22 @@
+import { useState } from "react";
 import type { Plant } from "../../../Types/Plants.types";
+import AddEditPlantModal from "./AddEditPlantModal";
+import { usePlantContext } from "../../Context/PlantsContext";
 export interface PlantCardProps {
     plant: Plant;
 
 }
 
+
+
 export default function PlantCard({ plant }: PlantCardProps) {
+
+    const [isOpen, setIsOpen] = useState(false)
+    const {deletePlant} = usePlantContext();
+
     return (
         <article className="group bg-white min-w-63 rounded-2xl  ring-1 ring-black/30 shadow-xs hover:shadow-md transition-all duration-200 flex flex-col overflow-hidden">
-
+            <AddEditPlantModal isOpen={isOpen} setIsOpen={setIsOpen} isUpdateMode={true} plantToUpdate={plant}/>
             <div className="relative aspect-16/10 bg-stone-100 overflow-hidden">
                 <img
                     src={plant.image || "https://images.unsplash.com/photo-1515586000433-45406d8e6662?auto=format&fit=crop&w=600&q=80"}
@@ -85,6 +94,7 @@ export default function PlantCard({ plant }: PlantCardProps) {
 
                     <div className="flex items-center gap-1.5">
                         <button
+                            onClick={_=>{setIsOpen(true)}}
                             type="button"
                             aria-label="Modifier Monstera Deliciosa"
                             title="Modifier"
@@ -105,7 +115,7 @@ export default function PlantCard({ plant }: PlantCardProps) {
                             </svg>
                         </button>
 
-                        <button
+                        <button onClick={(_=>{ deletePlant(plant.id)})}
                             type="button"
                             aria-label="Supprimer Monstera Deliciosa"
                             title="Supprimer"

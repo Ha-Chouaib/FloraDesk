@@ -67,7 +67,10 @@ export function usePlant()
             try
             {
                 setError(null);
-                await PlantService.delete(id);
+               if(  await PlantService.delete(id))
+               {
+                   setPlants(prev => prev.filter(p => p.id !== id));
+               }
 
             }catch(err:unknown)
             {
@@ -99,7 +102,6 @@ export function usePlant()
         ,[]); 
 
     const sortPlants = useCallback((sortBy:PlantSortOptions)=>{
-            console.log(Plants);
             switch(sortBy)
             {
                 case "nameAsc":setPlants( Plants.sort((a,b) => a.name.localeCompare(b.name)));
@@ -115,7 +117,7 @@ export function usePlant()
                 case "qunatityAsc":setPlants( Plants.sort((a,b)=> b.quantity - a.quantity));
                 break;
             }
-            console.log(Plants);
+            
 
     },[]);
     const filterByCriticalStock = useCallback(()=>{

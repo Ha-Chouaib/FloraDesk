@@ -26,8 +26,8 @@ export const PlantsAPIs = {
     },
     async update(id:string ,Plant:AddEditPlantDto):Promise<boolean>
     {
-        const res = await api.put(basePath+id,Plant);
-            return res.status === 200 || res.status === 204;
+        const res = await api.put(basePath + id,Plant);
+        return res.status === 200 || res.status === 204;
 
     },
     async addNew(plant:AddEditPlantDto):Promise<Plant>
@@ -44,21 +44,17 @@ export const PlantsAPIs = {
     async FilterData(Params:any):Promise<Plant[]|null >
     {
         const {data} = await api.get(basePath,{params:Params});
-
         return data;
     },
     async ExistsById(id:string):Promise<boolean>
     {
         try{
-            await this.getById(id);
-            return true;
+            const target = await this.getById(id);
+            if(target) return true;
+            return false;
         }catch(error)
         {
-            if (axios.isAxiosError(error) && error.response?.status === 404)
-                return false;
-
-            throw error;
-                
+            return false;    
         }
     },
     async getPlantsKpis():Promise<PlantKPI>

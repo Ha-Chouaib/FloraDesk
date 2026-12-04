@@ -63,7 +63,7 @@ function validateAll():string | null
           ValidatePlant.validatePrice(newPlant.price) ?? ValidatePlant.validateImage(newPlant.image);
        
 }
-function save()
+async function  save()
 {
    //are you sure
 
@@ -78,17 +78,20 @@ function save()
  
   if(isUpdateMode)
   {
-    updatePlant(newPlant.id,newPlant);
+      console.log("editing...")
+   await updatePlant(newPlant.id,newPlant);
+  
   }else
   {
-    addNew(newPlant);
+    console.log("adding...")
+   await addNew(newPlant);
   }
   if(errorMsg)
   {
     console.log("operation failed: "+errorMsg);
   }else
   {
-    console.log("operation succeeded");
+    console.log("operation succeeded"+errorMsg);
   }
 }
 
@@ -101,7 +104,7 @@ function save()
             <span id="form-mode-badge" className="inline-block text-xs font-mono uppercase tracking-wider px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 mb-2">
               New Botanical Reference
             </span>
-            <h2 id="form-page-heading" className="text-2xl sm:text-3xl font-bold tracking-tight text-botanical-text">Add New Plant to Inventory</h2>
+            <h2 id="form-page-heading" className="text-2xl sm:text-3xl font-bold tracking-tight text-botanical-text">{isUpdateMode ? "Edit Plant": "Add New Plant to Inventory"   }</h2>
             <p className="text-sm text-botanical-muted mt-1">Complete the botanical profile below. Fields marked with <span className="text-red-400">*</span> are required.</p>
           </div>
          
