@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import type{ PlantCategory , WateringStatus,Exposition} from "../../../Types/Plants.types";
+import type{ PlantCategory , WateringStatus,Exposition, Plant} from "../../../Types/Plants.types";
 export default function AddEditPlantModal({isOpen, setIsOpen,isUpdateMode,plantToUpdate}:any) {
 
 const [id, setId] = useState<string>('');
@@ -27,17 +27,29 @@ useEffect(()=>{
   }
 },[isUpdateMode])
 
-  const NewPlant ={ 
-    id: id, name: name,
-    scientificName: scientificName,
-    category: category,
-    exposition: exposition,
-    watering: watering,
-    quantity: quantity,
-    price: price,
-    image:Image
-  }
+const newPlant: Plant = {
+  id: '',
+  name: '',
+  scientificName: '',
+  category: '' as PlantCategory,
+  exposition: '',
+  watering: 'Fréquent' as WateringStatus,
+  quantity: 0,
+  price: 0,
+  image: '',
+};
 
+function collectData() {
+  newPlant.id = id || crypto.randomUUID();
+  newPlant.name = name.trim();
+  newPlant.scientificName = scientificName.trim();
+  newPlant.category = category;
+  newPlant.exposition = exposition;
+  newPlant.watering = watering;
+  newPlant.quantity = quantity;
+  newPlant.price = price;
+  newPlant.image = Image.trim();
+}
 
   if(!isOpen) return
   return (
