@@ -106,8 +106,8 @@ export function usePlant() {
             case "nameDesc":
                 return toSort.sort((a, b) => b.name.localeCompare(a.name));
             case "priceAsc":
-                toSort.sort((a, b) => a.price - b.price);
-                break;
+                return toSort.sort((a, b) => a.price - b.price);
+                
             case "priceDesc":
                 return toSort.sort((a, b) => b.price - a.price);
             case "quantityDesc":

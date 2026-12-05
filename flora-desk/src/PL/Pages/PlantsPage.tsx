@@ -16,7 +16,7 @@ export default function PlantsPage() {
       <div className="flex flex-col gap-3 ">
         <PaginationPanel/>
         <div className="grid grid-cols-[repeat(auto-fit,minmax(300px,1fr))] gap-5">
-            {Plants.map(plant => <PlantCard plant={plant} key={plant.id}/>)}
+            {Plants?.map(plant => <PlantCard plant={plant} key={plant.id}/>)}
         </div>
   
       </div>
