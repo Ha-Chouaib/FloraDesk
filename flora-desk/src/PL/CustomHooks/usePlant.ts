@@ -4,7 +4,8 @@ import type { Plant, AddEditPlantDto, PlantCategory, WateringStatus, PlantsSaerc
 
 
 export function usePlant() {
-    const [Plants, setPlants] = useState<Plant[]>([]);
+    const [srcPlants, setPlants] = useState<Plant[]>([]);
+    const [plantsToDisplay, setPlantsToDisplay] = useState<Plant[]>([]);
     const [IsLoading, setIsLoading] = useState<boolean>(false);
     const [errorMsg, setError] = useState<string | null>(null);
 
@@ -15,6 +16,7 @@ export function usePlant() {
             try {
                 const newPlant = await PlantService.AddPlant(plant);
                 setPlants(plants => [...plants, newPlant]);
+                setPlantsToDisplay(plants => [...plants, newPlant]);
 
                 return newPlant;
 
@@ -34,6 +36,7 @@ export function usePlant() {
                 let updatedPlant = await PlantService.EditPlant(id, plant);
 
                 setPlants((plants) => plants.map((plt) => plt.id === id ? updatedPlant : plt))
+                setPlantsToDisplay((plants) => plants.map((plt) => plt.id === id ? updatedPlant : plt))
             } catch (err: unknown) {
                 const msg = err instanceof Error ? err.message : "Failed to complate edit operation";
                 setError(msg);
@@ -42,7 +45,7 @@ export function usePlant() {
         , []);
     const findById = useCallback(
         async (id: string): Promise<Plant | null> => {
-            
+
             setError(null);
             try {
                 let plant: Plant = await PlantService.getById(id);
@@ -62,6 +65,7 @@ export function usePlant() {
                 setError(null);
                 if (await PlantService.delete(id)) {
                     setPlants(prev => prev.filter(p => p.id !== id));
+                    setPlantsToDisplay(prev => prev.filter(p => p.id !== id))
                 }
 
             } catch (err: unknown) {
@@ -70,55 +74,56 @@ export function usePlant() {
             }
         }, []);
     const filterData = useCallback(
-        async (searchTerm: string | null, category: PlantCategory | null, status: WateringStatus | null, sortBy: PlantSortOptions | null): Promise<Plant[] | null> => {
+        async (searchTerm: string | null, category: PlantCategory | null, status: WateringStatus | null, sortBy: PlantSortOptions | null, getCriticalStockOnly: boolean = false, pageSize: number = 10, currentPage: number = 1) => {
             try {
                 setIsLoading(true);
                 setError(null);
-                const searchParams: PlantsSaerchParams = { name: searchTerm, category: category, watering: status }
-                const data = await PlantService.FilterData(searchParams);
-                let sorted: Plant[] = []
-                if (sortBy) {
-                    sorted = sortPlants(data as Plant[], sortBy) as Plant[];
-                    setPlants(sorted);
-                    return sorted;
+                let data
+                if (getCriticalStockOnly) {
+                    data = srcPlants.filter(p => p.quantity <= 5);
                 } else {
-                    if (data) setPlants(data as Plant[])
-                    return data;
+                    const searchParams: PlantsSaerchParams = { name: searchTerm, category: category, watering: status }
+                    data = ((await PlantService.FilterData(searchParams)) ?? []) as Plant[];
+                    setPlants(data);
                 }
+
+
+                const totalItems = data.length;
+                const totalPages = Math.ceil(totalItems / pageSize);
+                const safePage = Math.max(1, Math.min(currentPage, totalPages || 1));
+                const startIndex = (safePage - 1) * pageSize;
+
+                const ordered = sortBy ? (sortPlants(data, sortBy) as Plant[]) : data;
+
+
+                setPlantsToDisplay(ordered.slice(startIndex, startIndex + pageSize));
+
+                return { totalItems, totalPages };
 
             } catch (err) {
                 const msg = err instanceof Error ? err.message : "Couldn't load data!";
                 setError(msg);
-                return null;
+                return { totalItems: 0, totalPages: 1 }
             } finally {
                 setIsLoading(false)
             }
         }
         , []);
 
-    const sortPlants = useCallback((toSort: Plant[], sortBy: PlantSortOptions) => {
-
-
+    function sortPlants(list: Plant[], sortBy: PlantSortOptions): Plant[] {
+        const copy = [...list];
         switch (sortBy) {
-            case "nameAsc":
-                return toSort.sort((a, b) => a.name.localeCompare(b.name));
-
-            case "nameDesc":
-                return toSort.sort((a, b) => b.name.localeCompare(a.name));
-            case "priceAsc":
-                return toSort.sort((a, b) => a.price - b.price);
-                
-            case "priceDesc":
-                return toSort.sort((a, b) => b.price - a.price);
-            case "quantityDesc":
-                return toSort.sort((a, b) => a.quantity - b.quantity);
-            case "qunatityAsc":
-                return toSort.sort((a, b) => b.quantity - a.quantity);
+            case "nameAsc": return copy.sort((a, b) => a.name.localeCompare(b.name));
+            case "nameDesc": return copy.sort((a, b) => b.name.localeCompare(a.name));
+            case "priceAsc": return copy.sort((a, b) => a.price - b.price);
+            case "priceDesc": return copy.sort((a, b) => b.price - a.price);
+            case "quantityAsc": return copy.sort((a, b) => a.quantity - b.quantity);
+            case "quantityDesc": return copy.sort((a, b) => b.quantity - a.quantity);
+            default: return copy;
         }
-    }, []);
-    const filterByCriticalStock = useCallback(() => {
-        setPlants(prev => prev.filter(p => p.quantity <= 5));
-    }, []);
+    }
+
+
     const getDashoardKPIs = useCallback(async (): Promise<PlantKPI | null> => {
         try {
             setIsLoading(true);
@@ -144,9 +149,10 @@ export function usePlant() {
 
 
     return {
-        Plants,
+        srcPlants,
+        plantsToDisplay,
         IsLoading,
-        error: errorMsg,
+        errorMsg,
 
         addNew,
         updatePlant,
@@ -154,7 +160,6 @@ export function usePlant() {
         deletePlant,
         filterData,
         sortPlants,
-        filterByCriticalStock,
         getDashoardKPIs
     }
 

@@ -4,9 +4,9 @@ import { ValidatePlant } from "../../Validation/PlantValidation";
 import { usePlantContext } from "../../Context/PlantsContext";
 import Swal from 'sweetalert2';
 
-export default function AddEditPlantModal({ isOpen, setIsOpen, isUpdateMode, plantToUpdate }: any) {
+export default function AddEditPlantModal({  isOpen, setIsOpen, isUpdateMode, plantToUpdate }: any) {
 
-  const { addNew, updatePlant, error: errorMsg } = usePlantContext();
+  const { addNew, updatePlant, errorMsg } = usePlantContext();
 
   const [id, setId] = useState<string>('');
   const [name, setName] = useState<string>('');

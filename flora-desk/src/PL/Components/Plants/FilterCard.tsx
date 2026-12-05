@@ -1,19 +1,5 @@
-import { useEffect, useState } from "react"
-
-
-export default function FilterCard({ filterData,filterByCritcalStock }: any) {
-
-    const [plantName, setPlantName] = useState<string | null>(null);
-    const [plantCategory, setPlantCategory] = useState<string | null>(null);
-    const [WateringStatus, setPlantStatus] = useState<string | null>(null);
-    const [sortOptions, setSortOptions] = useState<string >("");
-
-    useEffect(()=>{
-        
-        filterData(plantName,plantCategory,WateringStatus,sortOptions);
-       
-    },[plantName,plantCategory,WateringStatus,sortOptions])
-   
+export default function FilterCard({  setPlantName,  setPlantCategory,  setPlantStatus,  setSortOptions, filterByCritcalStock }: any) {
+  
     return (
         <section aria-labelledby="inventory-controls-heading" className="bg-white rounded-2xl p-4 sm:p-6 border border-stone-200/90 shadow-xs space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
@@ -21,16 +7,12 @@ export default function FilterCard({ filterData,filterByCritcalStock }: any) {
                     <h2 className="font-display font-bold text-lg sm:text-xl text-stone-900">
                         Catalogue &amp; Gestion des Stocks
                     </h2>
-                  
+
                 </div>
 
                 <label className="inline-flex items-center gap-2.5 cursor-pointer select-none self-start sm:self-auto bg-stone-50 hover:bg-stone-100 border border-stone-200 px-3.5 py-2 rounded-xl transition">
                     <input
-                        onChange={(e)=>{
-                            if(e.currentTarget.checked) filterByCritcalStock();
-                            else  filterData(plantName,plantCategory,WateringStatus);
-
-                        }}
+                        onChange={(e) => { filterByCritcalStock(e.currentTarget.checked)}}
                         type="checkbox"
                         className="w-4 h-4 rounded text-rose-600 border-stone-300 focus:ring-rose-500"
                     />
@@ -49,7 +31,7 @@ export default function FilterCard({ filterData,filterByCritcalStock }: any) {
                             <svg className="w-4 h-4 text-stone-400 absolute left-3.5 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                                 <circle cx="11" cy="11" r="8" /><line x1="21" y1="21" x2="16.65" y2="16.65" />
                             </svg>
-                            <input
+                            <input 
                                 type="search"
                                 onChange={e => setPlantName(e.currentTarget.value)}
                                 placeholder="Rechercher par nom ..."
@@ -80,15 +62,17 @@ export default function FilterCard({ filterData,filterByCritcalStock }: any) {
                 <div className="md:col-span-5 flex items-center gap-2">
                     <label className="text-xs font-semibold text-stone-600 whitespace-nowrap flex flex-col">
                         <small >Trier par :</small>
-                        <select
-                            onChange={(e)=>{setSortOptions(e.currentTarget.value)}}
+                        <select 
+                            onChange={(e) => {if(e.currentTarget.value)
+                                                setSortOptions(e.currentTarget.value) }}
                             className="w-full h-11 px-3.5 rounded-xl bg-sand-50 border border-stone-300 text-sm font-medium text-stone-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-forest-600 focus:border-forest-600 transition"
                         >
+                            <option value="">-- sort plants --</option>
                             <option value="nameAsc">Nom (A → Z)</option>
                             <option value="nameDesc">Nom (Z → A)</option>
                             <option value="priceAsc">Prix unitaire (Croissant)</option>
                             <option value="priceDesc">Prix unitaire (Décroissant)</option>
-                            <option value="qunatityAsc">Quantité en stock (Croissant)</option>
+                            <option value="quantityAsc">Quantité en stock (Croissant)</option>
                             <option value="quantityDesc">Quantité en stock (Décroissant)</option>
                         </select>
                     </label>
@@ -97,12 +81,12 @@ export default function FilterCard({ filterData,filterByCritcalStock }: any) {
 
             <div role="group" aria-label="Filtrer par catégorie de plante"
                 onClick={(e) => {
-                
+
                     const button = (e.target as HTMLElement).closest("button");
 
                     if (button && button.dataset.category) {
                         const category = button.dataset.category;
-                        if(category === "all") setPlantCategory(null);
+                        if (category === "all") setPlantCategory(null);
                         else setPlantCategory(category);
 
                     }

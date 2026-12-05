@@ -5,7 +5,6 @@ import { usePlantContext } from "../../Context/PlantsContext";
 import Swal from "sweetalert2";
 export interface PlantCardProps {
     plant: Plant;
-
 }
 
 
@@ -13,7 +12,7 @@ export interface PlantCardProps {
 export default function PlantCard({ plant }: PlantCardProps) {
 
     const [isOpen, setIsOpen] = useState(false)
-    const {deletePlant , error:errMsg} = usePlantContext();
+    const {deletePlant , errorMsg} = usePlantContext();
    
 async function _deletePlant() {
   const result = await Swal.fire({
@@ -38,10 +37,10 @@ async function _deletePlant() {
 
   await deletePlant(plant.id);
 
-  if (errMsg) {
+  if (errorMsg) {
     await Swal.fire({
       title: 'Delete Failed',
-      text: errMsg,
+      text: errorMsg,
       icon: 'error',
       confirmButtonText: 'OK',
     });
