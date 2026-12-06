@@ -78,15 +78,13 @@ export function usePlant() {
             try {
                 setIsLoading(true);
                 setError(null);
-                let data
-                if (getCriticalStockOnly) {
-                    data = srcPlants.filter(p => p.quantity <= 5);
-                } else {
-                    const searchParams: PlantsSaerchParams = { name: searchTerm, category: category, watering: status }
-                    data = ((await PlantService.FilterData(searchParams)) ?? []) as Plant[];
-                    setPlants(data);
-                }
 
+                const searchParams: PlantsSaerchParams = { name: searchTerm, category: category, watering: status }
+                let data = ((await PlantService.FilterData(searchParams)) ?? []) as Plant[];
+                setPlants(data);
+
+                if (getCriticalStockOnly)
+                    data = data.filter(p => p.quantity <= 5);
 
                 const totalItems = data.length;
                 const totalPages = Math.ceil(totalItems / pageSize);
