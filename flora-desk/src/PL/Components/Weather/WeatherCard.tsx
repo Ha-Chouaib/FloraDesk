@@ -14,9 +14,9 @@ export default function WeatherCard({ weather, getWeatherByName, getCities }: an
         getWeatherByName(CityName)
     }, [CityName])
     return (
-        
-        <article aria-labelledby="weather-widget-title" 
-        className=" bg-linear-to-br to-green-500 via-green-800 from-green-950 text-white rounded-2xl p-5 sm:p-6 shadow-md flex flex-col justify-between relative overflow-hidden">
+
+        <article aria-labelledby="weather-widget-title"
+            className=" bg-linear-to-br to-green-500 via-green-800 from-green-950 text-white rounded-2xl p-5 sm:p-6 shadow-md flex flex-col justify-between relative overflow-hidden">
 
             <div className="relative z-10 space-y-3">
                 <div className="flex items-center justify-between gap-2">
@@ -28,9 +28,9 @@ export default function WeatherCard({ weather, getWeatherByName, getCities }: an
                         </span>
                         <h2 id="weather-widget-title" className="font-display font-bold text-base sm:text-lg tracking-tight">Météo de la Pépinière</h2>
                     </div>
-                    <button onClick={()=>{getWeatherByName(""); if(CityRef.current) CityRef.current.value =""; setCityName("")}}
+                    <button onClick={() => { getWeatherByName(""); if (CityRef.current) CityRef.current.value = ""; setCityName("") }}
                         className="text-[10px] font-medium uppercase  text-emerald-800 bg-white px-2.5 py-0.5 rounded-lg cursor-pointer active:scale-95 active:bg-white/70">
-                         Position par défaut</button>
+                        Position par défaut</button>
                 </div>
 
                 <div className="flex flex-row items-end gap-3">
@@ -40,7 +40,7 @@ export default function WeatherCard({ weather, getWeatherByName, getCities }: an
                         <label >
                             <small>Villes rapides du Maroc</small>
                             <input ref={CityRef}
-                                
+
                                 className="w-full h-10 px-3 rounded-xl bg-white/10 border border-white/20 text-white text-sm font-medium focus:outline-none focus:ring-2 focus:ring-emerald-400 transition [&>option]:text-stone-900"
                                 list="cities"
                                 placeholder="Search for a city..." />
@@ -52,7 +52,7 @@ export default function WeatherCard({ weather, getWeatherByName, getCities }: an
 
                     </div>
                     <button
-                       onClick={()=>{  setCityName( CityRef.current?.value ?? "")  }}
+                        onClick={() => { setCityName(CityRef.current?.value ?? "") }}
                         className="inline-flex cursor-pointer items-center gap-2 rounded-lg bg-green-600 px-4 h-10 text-base font-medium text-white transition hover:bg-blue-700 active:scale-95"
                     >
                         <svg
@@ -126,10 +126,18 @@ export default function WeatherCard({ weather, getWeatherByName, getCities }: an
                         </div>
                     </div>
 
-                    <div id="weather-advice-box" className="rounded-xl bg-emerald-500/20 border border-emerald-300/30 px-3.5 py-2.5 flex items-start gap-2.5">
-                        <span className="text-base shrink-0 mt-0.5" aria-hidden="true">💧</span>
+                    <div className="rounded-xl bg-emerald-500/20 border border-emerald-300/30 px-3.5 py-2.5 flex items-start gap-2.5">
                         <p id="weather-advice" className="text-xs sm:text-[13px] leading-snug text-emerald-50 font-medium">
-                            Conditions modérées : maintenir le programme d'arrosage habituel.
+                            {(() => {
+                                const c = weather?.current;
+                                if (!c) return "Chargement des conseils d'arrosage...";
+                                if (c.precipitation > 0.5) return "Pluie en cours : suspendre l'arrosage automatique.";
+                                if (c.wind_speed_10m >= 35) return "Vent fort : sécuriser les jeunes plants et surveiller le dessèchement.";
+                                if (c.apparent_temperature >= 33) return "Forte chaleur : arroser tôt le matin ou tard le soir et ombrager.";
+                                if (c.apparent_temperature <= 6) return "Température basse : protéger les plants sensibles et réduire l'arrosage.";
+                                if (c.relative_humidity_2m <= 30) return "Air sec : brumiser le feuillage des jeunes pousses.";
+                                return "Conditions modérées : maintenir le programme d'arrosage habituel.";
+                            })()}
                         </p>
                     </div>
                 </div>
